@@ -5,3 +5,4 @@ date,problem,pattern,minutes,passed_first_time,edge_case_missed,lesson
 2026-12-04,49 Group Anagrams,arrays_hashing,30,N,looked up solution,"Grouping pattern: dict of key -> list; key must be hashable (sorted string), not a Counter"
 2026-12-04,347 Top K Frequent Elements,arrays_hashing,?,?,,"Counter.most_common(k) returns (item, count) tuples"
 2026-12-04,387 First Unique Character in a String,arrays_hashing,15,N,,"enumerate for index + value; Counter answers how many, string order answers which first"
+2026-12-04,383 Ransom Note,arrays_hashing,?,?,,"Check counts, not just presence; Counter subtraction keeps only positive counts"
