@@ -1,0 +1,37 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run pytest
+        run: |
+          pytest || { code=$?; [ $code -eq 5 ] && echo "No tests collected yet" || exit $code; }
+
+  cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile every .cpp file
+        run: |
+          files=$(find cpp -name '*.cpp')
+          if [ -z "$files" ]; then
+            echo "No C++ files yet."
+            exit 0
+          fi
+          status=0
+          for f in $files; do
+            echo "Compiling $f"
+            g++ -std=c++20 -Wall -Wextra -Werror "$f" -o /tmp/cpp_check.out || status=1
+          done
+          exit $status
