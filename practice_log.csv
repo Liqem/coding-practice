@@ -7,3 +7,4 @@ date,problem,pattern,minutes,passed_first_time,edge_case_missed,lesson
 2026-12-04,387 First Unique Character in a String,arrays_hashing,15,N,,"enumerate for index + value; Counter answers how many, string order answers which first"
 2026-12-04,383 Ransom Note,arrays_hashing,?,?,,"Check counts, not just presence; Counter subtraction keeps only positive counts"
 2026-12-06,125 Valid Palindrome,two_pointers,?,N,skipping logic (break vs continue),"continue skips to the next loop round, break exits; check s[i], not str(i)"
+2026-12-06,167 Two Sum II - Input Array Is Sorted,two_pointers,?,N,"negative numbers ([-3,3,4,90], target 0)",Special-case shortcuts are where hidden tests catch you; only compare the sum
